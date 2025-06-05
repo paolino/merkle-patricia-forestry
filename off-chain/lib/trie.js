@@ -107,6 +107,10 @@ export class Trie {
     return trie.save();
   }
 
+  async close() {
+    this.save();  
+    await this.store.close ();
+  }
 
   /** Load a trie from disk.
    *
