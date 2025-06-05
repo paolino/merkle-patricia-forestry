@@ -13,7 +13,9 @@ export class Store {
       this.#db = new Level(filename, { valueEncoding: 'json' });
     }
   }
-
+  async close() { 
+    return this.#db.close();
+  } 
   async ready() {
     return this.#db.open ? this.#db.open() : Promise.resolve();
   }
